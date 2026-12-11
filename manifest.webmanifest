@@ -1,0 +1,25 @@
+{
+  "name": "黑店 · THE BLACK SHOP",
+  "short_name": "黑店",
+  "description": "暗黑木刻讽刺风逆向经营独立游戏 · 支持完全离线运行",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#140e09",
+  "theme_color": "#1c140c",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
