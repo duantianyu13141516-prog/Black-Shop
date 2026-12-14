@@ -1,11 +1,11 @@
-const CACHE_NAME = 'heidian-v3-21ZFwjjs';
+const CACHE_NAME = 'heidian-v3-qwx0nDjs';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './icon.svg',
-  './assets/index-D721ZFwj.js',
-  './assets/index-Cbgpc9xk.css',
+  './assets/index-BFqwx0nD.js',
+  './assets/index-BeOtHceZ.css',
   './apple-touch-icon.png',
   './manifest.webmanifest',
   './art/bg_parchment.jpg',
