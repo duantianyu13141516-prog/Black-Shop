@@ -10,17 +10,99 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <title>黑店 · THE BLACK SHOP v3.0</title>
-  <script type="module" crossorigin src="./assets/index-BFqwx0nD.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BeOtHceZ.css">
+  <title>黑店 · THE BLACK SHOP v4.0</title>
+  <script type="module" crossorigin src="./assets/index-C4mL1y7_.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BaULg-sg.css">
 </head>
-<body>
-  <div id="app"></div>
+<body style="margin:0;background:#0e0b08;color:#f0e3cc">
+  <div id="app">
+    <div style="padding:48px 20px;text-align:center;color:#dfb540;font-family:'PingFang SC','Microsoft YaHei',sans-serif">
+      正在点灯开门……
+    </div>
+  </div>
   <script>
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js').catch(function () {});
-      });
+    window.__hdShowFatal = function (title, detail) {
+      var el = document.getElementById('app') || document.body;
+      el.innerHTML =
+        '<div style="max-width:460px;margin:40px auto;padding:20px;background:#241512;border:2px solid #d15046;border-radius:8px;color:#f5e2d5;font-family:sans-serif;line-height:1.6">' +
+        '<h3 style="margin:0 0 8px;color:#ffd29d">⚠ 黑店启动遇到异常</h3>' +
+        '<div style="font-size:13px;margin-bottom:10px">' + String(title || '未知错误') + '</div>' +
+        '<pre style="white-space:pre-wrap;word-break:break-all;background:#120908;padding:10px;border-radius:4px;font-size:11.5px;max-height:220px;overflow:auto">' + String(detail || '') + '</pre>' +
+        '<button onclick="location.reload();" style="margin-top:10px;margin-right:8px;padding:8px 14px;background:#dfb540;color:#1a1208;border:none;border-radius:4px;font-weight:700;cursor:pointer">刷新重试</button>' +
+        '<button onclick="try{localStorage.removeItem(\'hd_v2_run\');}catch(e){}location.reload();" style="margin-top:10px;padding:8px 14px;background:#593129;color:#f5e2d5;border:1px solid #d15046;border-radius:4px;cursor:pointer">清理旧对局并重启</button>' +
+        '</div>';
+    };
+    window.addEventListener('error', function (ev) {
+      if (!window.__HD_BOOTED__) {
+        window.__hdShowFatal(ev.message || '脚本加载或执行异常', (ev.error && ev.error.stack) || (ev.filename + ':' + ev.lineno));
+      }
+    });
+    window.addEventListener('unhandledrejection', function (ev) {
+      if (!window.__HD_BOOTED__) {
+        window.__hdShowFatal('启动异步异常', ev.reason && (ev.reason.stack || String(ev.reason)));
+      }
+    });
+    setTimeout(function () {
+      if (!window.__HD_BOOTED__ && location.protocol !== 'file:') {
+        window.__hdShowFatal(
+          '页面加载超时（常见原因：浏览器残留旧版本缓存或本地试玩窗口已关闭）',
+          '请点击下方【刷新重试】；若仍白屏，请确认黑色命令行窗口未关闭后重新双击《启动试玩.bat》。'
+        );
+      }
+    }, 5500);
+  </script>
+  <script>
+    (function () {
+      if (!('serviceWorker' in navigator)) return;
+      var isLocal =
+        location.hostname === 'localhost' ||
+        location.hostname === '127.0.0.1' ||
+        location.hostname === '[::1]' ||
+        location.protocol === 'file:';
+      if (isLocal) {
+        // 本地试玩严禁注册 Service Worker，并主动卸载历史上残留的旧 SW 与旧缓存（彻底杜绝本地开发/试玩旧 hash 白屏！）
+        var hadController = !!navigator.serviceWorker.controller;
+        navigator.serviceWorker
+          .getRegistrations()
+          .then(function (regs) {
+            return Promise.all(regs.map(function (r) { return r.unregister(); }));
+          })
+          .then(function () {
+            if ('caches' in window) {
+              return caches.keys().then(function (keys) {
+                return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+              });
+            }
+          })
+          .then(function () {
+            if (hadController && !sessionStorage.getItem('__hd_sw_cleaned')) {
+              sessionStorage.setItem('__hd_sw_cleaned', '1');
+              location.reload();
+            }
+          })
+          .catch(function () {});
+        return;
+      }
+      if (location.protocol === 'https:') {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    /* __HD_FILE_REDIRECT__ */
+    if (location.protocol === 'file:') {
+      document.body.style.background = '#120d09';
+      document.body.style.color = '#f0e3cc';
+      document.body.style.fontFamily = '"PingFang SC","Microsoft YaHei",sans-serif';
+      document.getElementById('app').innerHTML =
+        '<div style="max-width:420px;margin:60px auto;padding:22px;background:#1e1610;border:2px solid #dfb540;border-radius:8px;line-height:1.7">' +
+        '<h3 style="margin:0 0 8px;color:#dfb540">正在跳转到本地离线试玩包…</h3>' +
+        '<p style="font-size:13px;color:#c9b99f">浏览器在本地 file:// 下会拦截 dist/index.html 的模块脚本。正在为你自动打开可直接双击游玩的<b>《黑店_手机离线版.html》</b>。</p>' +
+        '<a href="../../黑店_手机离线版.html" style="display:inline-block;margin-top:8px;padding:8px 16px;background:#dfb540;color:#1a1208;font-weight:700;text-decoration:none;border-radius:4px">若未自动跳转，点此进入游戏 ›</a></div>';
+      setTimeout(function () { location.replace('../../黑店_手机离线版.html'); }, 120);
     }
   </script>
 </body>
