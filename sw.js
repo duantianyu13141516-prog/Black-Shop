@@ -1,4 +1,4 @@
-const CACHE_NAME = 'heidian-v4-4mL1y7js';
+const CACHE_NAME = 'heidian-v4-yYPfvzjs';
 
 const IS_LOCAL_HOST =
   self.location.hostname === 'localhost' ||
@@ -9,12 +9,14 @@ const PRECACHE_URLS = [
   './',
   './index.html',
   './icon.svg',
-  './assets/index-C4mL1y7_.js',
-  './assets/index-BaULg-sg.css',
+  './assets/index-BayYPfvz.js',
+  './assets/index-CW34qssh.css',
   './apple-touch-icon.png',
   './manifest.webmanifest',
   './art/bg_parchment.jpg',
+  './art/bg_parchment_scroll.png',
   './art/bg_wood_desk.jpg',
+  './art/ending_crimson_sovereign.jpg',
   './art/class_guard.png',
   './art/class_mage.png',
   './art/class_ranger.png',
@@ -43,6 +45,10 @@ const PRECACHE_URLS = [
   './art/comic_vera_1.jpg',
   './art/comic_vera_2.jpg',
   './art/comic_vera_3.jpg',
+  './art/goods/a1.png',
+  './art/goods/a2.png',
+  './art/goods/a3.png',
+  './art/goods/a4.png',
   './art/goods/a5.png',
   './art/goods/c1.png',
   './art/goods/c2.png',
@@ -59,6 +65,11 @@ const PRECACHE_URLS = [
   './art/goods/w7.png',
   './art/goods/w8.png',
   './art/goods/w9.png',
+  './art/goods/w10.png',
+  './art/goods/w11.png',
+  './art/goods/w12.png',
+  './art/goods/w13.png',
+  './art/goods/w14.png',
 ];
 
 self.addEventListener('install', (event) => {
