@@ -1,4 +1,4 @@
-const CACHE_NAME = 'heidian-v4-HDEBg9js';
+const CACHE_NAME = 'heidian-v4-FtmMZBjs';
 
 const IS_LOCAL_HOST =
   self.location.hostname === 'localhost' ||
@@ -9,8 +9,8 @@ const PRECACHE_URLS = [
   './',
   './index.html',
   './icon.svg',
-  './assets/index-DAHDEBg9.js',
-  './assets/index-ByPr-3IS.css',
+  './assets/index-zaFtmMZB.js',
+  './assets/index-DisMOhQ2.css',
   './apple-touch-icon.png',
   './manifest.webmanifest',
   './art/bg_parchment.jpg',
